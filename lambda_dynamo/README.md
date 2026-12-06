@@ -5,7 +5,7 @@ In lambda function, set environment variable:
 TABLE_NAME:lambda-dynamodb-basics
 
 { "action": "check_connectivity" }
->> {
+> {
   "statusCode": 200,
   "body": "{\"message\": \"Connected!\", \"table\": \"lambda-dynamodb-basics\", \"status\": \"ACTIVE\"}"
 }
@@ -14,28 +14,28 @@ TABLE_NAME:lambda-dynamodb-basics
 
 PUT:
 { "action": "put_item", "id": "test-1", "name": "Item-1" }
->> {
+> {
   "statusCode": 200,
   "body": "{\"message\": \"Item created\", \"id\": \"test-1\"}"
 }
 
 GET:
 { "action": "get_item", "id": "test-1" }
->> {
+> {
   "statusCode": 200,
   "body": "{\"item\": {\"id\": {\"S\": \"test-1\"}, \"name\": {\"S\": \"Item-1\"}}}"
 }
 
 DELETE:
 { "action": "delete_item", "id": "test-1" }
->> {
+> {
   "statusCode": 200,
   "body": "{\"message\": \"Item deleted\", \"id\": \"test-1\"}"
 }
 
 GET DELETED:
 { "action": "get_item", "id": "test-1" }
->> {
+> {
   "statusCode": 404,
   "body": "{\"error\": \"Item not found\", \"id\": \"test-1\"}"
 }
