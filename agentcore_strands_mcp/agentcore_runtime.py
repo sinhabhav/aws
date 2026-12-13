@@ -227,6 +227,8 @@ print("Configuring AgentCore Runtime deployment...")
 agent_name = "workshop_strands_agent"
 
 # Pass the pre-provisioned execution role and disable auto-creation
+# auto_create_execution_role=False tells the toolkit not to create a brand-new IAM role from scratch, 
+# and instead use the existing execution_role_arn you just passed in
 response = agentcore_runtime.configure(
     entrypoint="runtime_agent.py",
     execution_role=execution_role_arn,
