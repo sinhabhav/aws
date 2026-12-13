@@ -4,3 +4,8 @@ Limitation: Tools are local, cannot be shared with other agents. Tools would nee
 
 Solution : Use MCP (Model Context Protocol)
 
+MCP Server: A server that exposes tools via the MCP protocol
+FastMCP: A Python library for creating MCP servers easily
+Streamable HTTP: The transport protocol used by AgentCore
+
+Deployment : Use Agentcore Runtime
