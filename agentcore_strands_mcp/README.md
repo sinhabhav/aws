@@ -1,8 +1,23 @@
 jupyter_file : A local set up of tools, use of LLM model Bedrock Claude. Strands Agent interacts with the tools and LLM to give the response.
 
+Use @tool decorator for local tools
+
+### Initialize the Bedrock model
+    model = BedrockModel(
+        model_id="us.anthropic.claude-sonnet-4-6",
+        region_name=region
+    )
+
+### Create the agent with tools
+    agent = Agent(
+        model=model,
+        tools=[get_weather, calculate, get_stock_price],
+        system_prompt=SYSTEM_PROMPT
+    )
+
 Limitation: Tools are local, cannot be shared with other agents. Tools would need to be independent, so that it can be updated and should be able to scale.
 
-Solution : Use MCP (Model Context Protocol)
+Solution : Use ** MCP (Model Context Protocol) **
 
 MCP Server: A server that exposes tools via the MCP protocol
 FastMCP: A Python library for creating MCP servers easily
@@ -10,26 +25,14 @@ Streamable HTTP: The transport protocol used by AgentCore
 
 Deployment : Use Agentcore Runtime
 
+
 Steps to test the MCP server locally, you would:
 
 Terminal 1: Start the server
 python mcp_tools_server.py
 Terminal 2: Connect with a client
 
-Use @tool decorator for local tools
-
-### Initialize the Bedrock model
-model = BedrockModel(
-    model_id="us.anthropic.claude-sonnet-4-6",
-    region_name=region
-)
-
-### Create the agent with tools
-agent = Agent(
-    model=model,
-    tools=[get_weather, calculate, get_stock_price],
-    system_prompt=SYSTEM_PROMPT
-)
+mcp_tools_server.py & strands_agent_with_mcp.py
 
 MCPClient: Connects to an MCP server
 list_tools_sync(): Gets available tools from the server
