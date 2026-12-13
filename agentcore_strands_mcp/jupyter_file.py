@@ -1,3 +1,4 @@
+#jupyter_file.ipynb
 import sys
 import subprocess
 subprocess.check_call([
@@ -17,12 +18,11 @@ boto_session = Session()
 region = boto_session.region_name
 account_id = boto3.client('sts').get_caller_identity()['Account']
 
-print(f"✅ AWS Region: {region}")
-print(f"✅ AWS Account: {account_id}")
+print(f"AWS Region: {region}")
+print(f"AWS Account: {account_id}")
 
 ############
 
-# Leaderboard progress: each milestone cell writes one small file to your notebooks bucket.
 CHALLENGE_TYPE = "genai-agentcore-mcp"
 _ROLE_PREFIX = "SageMakerNotebookRole-agentcore-mcp-"
 
@@ -116,7 +116,7 @@ print("✅ Custom tools defined!")
 
 ##############
 
-# Create the Strands Agent with our custom tools
+# Create the Strands Agent with custom tools
 
 SYSTEM_PROMPT = """You are a helpful assistant with access to weather, calculator, and stock price tools.
 
@@ -145,7 +145,7 @@ agent = Agent(
     system_prompt=SYSTEM_PROMPT
 )
 
-print("✅ Strands Agent created with 3 tools!")
+print("Strands Agent created with 3 tools!")
 ############
 
 # Test the agent with a simple query
