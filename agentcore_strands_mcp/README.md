@@ -9,3 +9,26 @@ FastMCP: A Python library for creating MCP servers easily
 Streamable HTTP: The transport protocol used by AgentCore
 
 Deployment : Use Agentcore Runtime
+
+Steps to test the MCP server locally, you would:
+
+Terminal 1: Start the server
+python mcp_tools_server.py
+Terminal 2: Connect with a client
+
+MCPClient: Connects to an MCP server
+list_tools_sync(): Gets available tools from the server
+Tool Discovery: Agent automatically discovers and uses MCP tools
+
+AgentCore Runtime is a fully managed, serverless platform that:
+
+Hosts your agents and MCP servers
+Scales automatically based on demand
+Secures with authentication and authorization
+Monitors with built-in observability
+
+To deploy
+Prepare agent code for runtime
+Configure deployment
+Launch to AgentCore
+Invoke the deployed agent
