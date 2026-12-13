@@ -257,3 +257,21 @@ print(f"   Agent name: {agent_name}")
 print(f"   Region: {region}")
 print(f"   Execution role: {execution_role_arn}")
 print(f"   CodeBuild role: {codebuild_role_arn}")
+
+
+# Launch the agent to AgentCore Runtime
+print("🚀 Launching agent to AgentCore Runtime...")
+print("   This will:")
+print("   1. Build a Docker container")
+print("   2. Push to Amazon ECR")
+print("   3. Create AgentCore Runtime endpoint")
+print("")
+print("⏳ This may take 5-10 minutes...")
+
+launch_result = agentcore_runtime.launch()
+
+print("")
+print("✅ Launch complete!")
+print(f"   Agent ARN: {launch_result.agent_arn}")
+print(f"   Agent ID: {launch_result.agent_id}")
+record_progress("runtime_launched", agent_id=launch_result.agent_id)
