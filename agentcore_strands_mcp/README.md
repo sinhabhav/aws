@@ -65,13 +65,25 @@ AgentCore Runtime is a fully managed, serverless platform that:
 - Secures with authentication and authorization
 - Monitors with built-in observability
 
+runtime_agent.py
+
 To deploy
 Prepare agent code for runtime
 Configure deployment
 Launch to AgentCore
 Invoke the deployed agent
 
+###🔑 Key changes for AgentCore Runtime:
+   1. Import BedrockAgentCoreApp
+   2. Initialize: app = BedrockAgentCoreApp()
+   3. Decorate entrypoint: @app.entrypoint
+   4. Run: app.run()
 
+📦 AgentCore Runtime automatically:
+   - Creates HTTP server on port 8080
+   - Implements /invocations endpoint
+   - Implements /ping health check
+   - Handles errors and logging
 
 Note: The files are Jupyter notebook files in format ".ipynb",
 for ease of viewing purpose, here on got account,
