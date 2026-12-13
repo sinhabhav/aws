@@ -91,7 +91,13 @@ Invoke the deployed agent
 🚀 Launching agent to AgentCore Runtime will:
    1. Build a Docker container
    2. Push to Amazon ECR
-   3. Create AgentCore Runtime endpoint     
+   3. Create AgentCore Runtime endpoint
+
+agentcore_runtime.py will create an agent_name = "workshop_strands_agent" on AWS Bedrock AgentcoreCore Runtime
+
+    invoke_response = agentcore_runtime.invoke({
+        "prompt": "as your question?"
+    })
 
 Note: The files are Jupyter notebook file in format ".ipynb",
 for ease of viewing purpose,
