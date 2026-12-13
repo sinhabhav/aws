@@ -18,13 +18,13 @@ Terminal 2: Connect with a client
 
 Use @tool decorator for local tools
 
-# Initialize the Bedrock model
+### Initialize the Bedrock model
 model = BedrockModel(
     model_id="us.anthropic.claude-sonnet-4-6",
     region_name=region
 )
 
-# Create the agent with tools
+### Create the agent with tools
 agent = Agent(
     model=model,
     tools=[get_weather, calculate, get_stock_price],
@@ -37,7 +37,7 @@ Tool Discovery: Agent automatically discovers and uses MCP tools
 
 Use @mcp.tool() decorator for setting up mcp tools
 
-# Initialize the Bedrock model
+### Initialize the Bedrock model
     model = BedrockModel(
         model_id="us.anthropic.claude-sonnet-4-6"
     )
@@ -48,7 +48,7 @@ Use @mcp.tool() decorator for setting up mcp tools
         headers=headers or {}
     ))
 
- # Create agent with MCP tools
+ ### Create agent with MCP tools
         agent = Agent(
             model=model,
             tools=tools,
@@ -68,9 +68,11 @@ Configure deployment
 Launch to AgentCore
 Invoke the deployed agent
 
+
+
 Note: The files are Jupyter notebook files in format ".ipynb",
 for ease of viewing purpose, here on got account,
 I have changed the extension to ".py".
 The main starting file is "jupyter_file.ipynb", in the jupyter notebook,
-in the same notebook, I had the other mcp and strands files.
+in the same notebook, I had the other files.
 
