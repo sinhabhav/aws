@@ -16,16 +16,51 @@ Terminal 1: Start the server
 python mcp_tools_server.py
 Terminal 2: Connect with a client
 
+Use @tool decorator for local tools
+
+# Initialize the Bedrock model
+model = BedrockModel(
+    model_id="us.anthropic.claude-sonnet-4-6",
+    region_name=region
+)
+
+# Create the agent with tools
+agent = Agent(
+    model=model,
+    tools=[get_weather, calculate, get_stock_price],
+    system_prompt=SYSTEM_PROMPT
+)
+
 MCPClient: Connects to an MCP server
 list_tools_sync(): Gets available tools from the server
 Tool Discovery: Agent automatically discovers and uses MCP tools
 
+Use @mcp.tool() decorator for setting up mcp tools
+
+# Initialize the Bedrock model
+    model = BedrockModel(
+        model_id="us.anthropic.claude-sonnet-4-6"
+    )
+    
+    # Create MCP client
+    mcp_client = MCPClient(lambda: streamablehttp_client(
+        url=mcp_url,
+        headers=headers or {}
+    ))
+
+ # Create agent with MCP tools
+        agent = Agent(
+            model=model,
+            tools=tools,
+            system_prompt=SYSTEM_PROMPT
+        )
+
 AgentCore Runtime is a fully managed, serverless platform that:
 
-Hosts your agents and MCP servers
-Scales automatically based on demand
-Secures with authentication and authorization
-Monitors with built-in observability
+- Hosts agents and MCP servers
+- Scales automatically based on demand
+- Secures with authentication and authorization
+- Monitors with built-in observability
 
 To deploy
 Prepare agent code for runtime
