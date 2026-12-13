@@ -73,11 +73,14 @@ Configure deployment
 Launch to AgentCore
 Invoke the deployed agent
 
-###🔑 Key changes for AgentCore Runtime:
+### 🔑 Key changes for AgentCore Runtime:
    1. Import BedrockAgentCoreApp
-   2. Initialize: app = BedrockAgentCoreApp()
-   3. Decorate entrypoint: @app.entrypoint
-   4. Run: app.run()
+   2. Initialize the AgentCore Runtime App
+      
+        app = BedrockAgentCoreApp()
+
+   4. Decorate entrypoint: @app.entrypoint
+   5. Run: app.run()
 
 📦 AgentCore Runtime automatically:
    - Creates HTTP server on port 8080
@@ -85,9 +88,8 @@ Invoke the deployed agent
    - Implements /ping health check
    - Handles errors and logging
 
-Note: The files are Jupyter notebook files in format ".ipynb",
-for ease of viewing purpose, here on got account,
+Note: The files are Jupyter notebook file in format ".ipynb",
+for ease of viewing purpose,
 I have changed the extension to ".py".
-The main starting file is "jupyter_file.ipynb", in the jupyter notebook,
-in the same notebook, I had the other files.
+The main starting file is "jupyter_file.ipynb", in the jupyter notebook.
 
