@@ -88,6 +88,11 @@ Invoke the deployed agent
    - Implements /ping health check
    - Handles errors and logging
 
+🚀 Launching agent to AgentCore Runtime will:
+   1. Build a Docker container
+   2. Push to Amazon ECR
+   3. Create AgentCore Runtime endpoint     
+
 Note: The files are Jupyter notebook file in format ".ipynb",
 for ease of viewing purpose,
 I have changed the extension to ".py".
