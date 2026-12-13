@@ -275,3 +275,26 @@ print("✅ Launch complete!")
 print(f"   Agent ARN: {launch_result.agent_arn}")
 print(f"   Agent ID: {launch_result.agent_id}")
 record_progress("runtime_launched", agent_id=launch_result.agent_id)
+
+# Wait for the agent to be ready
+import time
+
+print("⏳ Waiting for agent to be ready...")
+
+status_response = agentcore_runtime.status()
+status = status_response.endpoint['status']
+
+end_status = ['READY', 'CREATE_FAILED', 'DELETE_FAILED', 'UPDATE_FAILED']
+
+while status not in end_status:
+    print(f"   Current status: {status}")
+    time.sleep(15)
+    status_response = agentcore_runtime.status()
+    status = status_response.endpoint['status']
+
+if status == 'READY':
+    print("")
+    print("🎉 Agent is READY!")
+    record_progress("runtime_ready")
+else:
+    print(f"❌ Deployment failed with status: {status}")
