@@ -298,3 +298,26 @@ if status == 'READY':
     record_progress("runtime_ready")
 else:
     print(f"❌ Deployment failed with status: {status}")
+
+# Invoke the deployed agent!
+print("🤖 Invoking deployed agent...")
+print("="*50)
+
+invoke_response = agentcore_runtime.invoke({
+    "prompt": "What's the weather in Tokyo and what's Apple's stock price?"
+})
+
+print("Response:")
+print(invoke_response['response'])
+record_progress("deployed_invoked")
+
+# Test with another query
+print("🤖 Testing calculation...")
+print("="*50)
+
+invoke_response = agentcore_runtime.invoke({
+    "prompt": "Calculate 15 multiply 25, then tell me the weather in London"
+})
+
+print("Response:")
+print(invoke_response['response'])
