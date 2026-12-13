@@ -32,3 +32,10 @@ Prepare agent code for runtime
 Configure deployment
 Launch to AgentCore
 Invoke the deployed agent
+
+Note: The files are Jupyter notebook files in format ".ipynb",
+for ease of viewing purpose, here on got account,
+I have changed the extension to ".py".
+The main starting file is "jupyter_file.ipynb", in the jupyter notebook,
+in the same notebook, I had the other mcp and strands files.
+
