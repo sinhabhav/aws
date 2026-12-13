@@ -100,9 +100,9 @@ agentcore_runtime.py will create an agent_name = "workshop_strands_agent" on AWS
     })
 
 Resources:
-https://strandsagents.com/
-https://docs.aws.amazon.com/bedrock-agentcore/
-https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+- https://strandsagents.com/
+- https://docs.aws.amazon.com/bedrock-agentcore/
+- https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
 
 
 Note: The files are Jupyter notebook file in format ".ipynb",
