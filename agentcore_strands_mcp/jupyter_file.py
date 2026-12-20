@@ -18,31 +18,8 @@ boto_session = Session()
 region = boto_session.region_name
 account_id = boto3.client('sts').get_caller_identity()['Account']
 
-print(f"AWS Region: {region}")
-print(f"AWS Account: {account_id}")
 
 ############
-
-CHALLENGE_TYPE = "genai-agentcore-mcp"
-_ROLE_PREFIX = "SageMakerNotebookRole-agentcore-mcp-"
-
-
-def record_progress(step, **evidence):
-    """Record a completed milestone for the leaderboard. Never breaks the lab."""
-    try:
-        role_name = boto3.client("sts").get_caller_identity()["Arn"].split("/")[1]
-        user_name = role_name.split(_ROLE_PREFIX, 1)[1]
-        boto3.client("s3", region_name="us-east-1").put_object(
-            Bucket=f"jupyter-notebooks-agentcore-mcp-{user_name}-us-east-1",
-            Key=f"progress/{CHALLENGE_TYPE}/{step}.json",
-            Body=json.dumps({"step": step, "time": time.time(), **evidence}, default=str),
-            ContentType="application/json",
-        )
-        print(f"Progress recorded: {step}")
-    except Exception as e:
-        print(f"(Progress not recorded: {e})")
-
-#############
 
 from strands import Agent, tool
 from strands.models import BedrockModel
@@ -167,7 +144,6 @@ I need help with a few things:
 3. What's Apple's stock price?
 """)
 print(response)
-record_progress("local_agent")
 
 #############
 
