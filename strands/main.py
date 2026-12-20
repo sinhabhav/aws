@@ -7,6 +7,11 @@ from strands import Agent, tool
 from strands.vended_plugins.context_injector import ContextInjector
 from strands.vended_tools import http_request
 
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.INFO)
+
 def render_current_time(_context) -> str:
     nyc = datetime.now(ZoneInfo("America/New_York")).isoformat()
     utc = datetime.now(ZoneInfo("UTC")).isoformat()
